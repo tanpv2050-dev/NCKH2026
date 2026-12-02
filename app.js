@@ -1,4 +1,4 @@
-const API='PASTE_APPS_SCRIPT_WEB_APP_URL';
+const API='https://script.google.com/macros/s/AKfycbxch7CpSuV5mK8M6rUQVczte213wI8Z2vW7Z0IcxI2ahmNfoT4F7Idovt7yldUKuaFo/exec';
 const GL={A:'Gợi ý từng bước',B:'Giải thích lỗi',C:'Đáp án đầy đủ'};
 const me=()=>JSON.parse(localStorage.getItem('u')||'null');
 const need=()=>{const u=me();if(!u)location.href='login.html';return u};
