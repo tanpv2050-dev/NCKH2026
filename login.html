@@ -1,6 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập</title><link rel="stylesheet" href="css/style.css">
 <header id="h"></header><main><div class="card" style="max-width:420px;margin:auto"><h2>Đăng nhập</h2>
 <p><label>Mã học sinh (do giáo viên cấp, không dùng tên thật)<input id="id"></label></p><p><label>Lớp<input id="cls" placeholder="10A1"></label></p>
-<p class="note"><label><input type="checkbox" id="ok" style="width:auto"> Tôi hiểu AI chỉ là công cụ hỗ trợ, có thể sai; hệ thống ghi lại việc tôi dùng AI và loại phản hồi tôi nhận; tôi (và phụ huynh) đã đồng ý tham gia nghiên cứu.</label></p>
+<p class="note"><label><input type="checkbox" id="ok" style="width:auto"> Tôi hiểu AI chỉ là công cụ hỗ trợ, có thể sai; hệ thống ghi lại việc học và các cuộc hội thoại của tôi với AI; tôi (và phụ huynh) đã đồng ý tham gia nghiên cứu.</label></p>
 <button onclick="go()">Vào học</button> <small id="e" class="bad"></small></div></main><script src="js/app.js"></script>
 <script>async function go(){if(!ok.checked)return e.textContent='Hãy tích vào ô đồng ý.';e.textContent='Đang kiểm tra...';try{const r=await api({a:'login',id:id.value.trim(),cls:cls.value.trim()});if(r.error)throw r.error;localStorage.setItem('u',JSON.stringify(r));location.href='index.html'}catch(x){e.textContent='Lỗi: '+x}}</script></html>

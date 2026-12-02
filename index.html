@@ -1,6 +1,7 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trang học</title><link rel="stylesheet" href="css/style.css">
-<header id="h"></header><main><div class="card"><h2>Bài học và bài tập</h2><p class="note">Bạn đang nhận phản hồi AI kiểu: <b id="g"></b>. AI chỉ hỗ trợ, có thể sai, bạn cần tự kiểm tra. Mọi lần hỏi AI đều được ghi lại.</p></div>
-<div class="card"><h3>Kiểm tra</h3><div id="q"></div></div><div class="card"><h3>Bài tập thực hành</h3><div class="grid" id="e"></div></div></main>
-<script src="js/app.js"></script><script>const u=need();g.textContent=GL[u.grp];
-api({a:'me',id:u.id}).then(p=>{q.innerHTML=Object.keys(QZ).map(k=>`<a class="btn ${k in p.quiz?'g':''}" href="quiz.html?t=${k}">${QZ[k].n}${k in p.quiz?' ✓ '+p.quiz[k]+'%':''}</a>`).join('');
-e.innerHTML=EX.map(x=>`<div class="card"><b>${x.t}</b><br><small>${x.id in p.sub?'Điểm tốt nhất: '+p.sub[x.id]+'/10':'Chưa nộp'}</small><br><a class="btn" href="exercise.html?ex=${x.id}">Làm bài</a></div>`).join('')})</script></html>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English</title><link rel="stylesheet" href="css/style.css"><header id="h"></header><main><div class="card"><h2>Lộ trình học</h2><p class="note">Nhóm của bạn: <b id="g"></b>. AI chỉ là công cụ hỗ trợ, có thể sai. Hệ thống ghi lại việc học và các cuộc hội thoại với AI.</p></div>
+<div class="card" id="c"></div><div class="card"><h3>Kiểm tra</h3><div id="q"></div></div></main><script src="js/app.js"></script>
+<script>const u=need();g.textContent=GL[u.grp];api({a:'me',id:u.id}).then(p=>{let h='';
+if(p.place==null)h='<p>Bước đầu tiên: làm bài xếp Level.</p><a class="btn" href="learn.html?m=place">Làm bài xếp Level (8 câu)</a>';
+else if(p.grp!='DC')h='<p>Level hiện tại: <b>'+p.level+' – '+LV[p.level]+'</b>'+(p.grp=='TN1'?' · Chuỗi đạt ≥80%: '+p.streak+'/3':'')+'</p><a class="btn" href="learn.html">Luyện tập 5 câu</a><a class="btn g" href="coach.html">💬 AI Coach</a>';
+else h='<p>Nhóm đối chứng học chương trình của trường, chỉ làm các bài kiểm tra.</p>';c.innerHTML=h;
+q.innerHTML=Object.keys(QZ).map(k=>'<a class="btn '+(k in p.quiz?'g':'')+'" href="quiz.html?t='+k+'">'+QZ[k].n+(k in p.quiz?' ✓ '+p.quiz[k]+'%':'')+'</a>').join('')})</script></html>
