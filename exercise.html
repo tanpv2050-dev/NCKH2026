@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bài tập</title><link rel="stylesheet" href="css/style.css">
+<header id="h"></header><main><a href="index.html">← Quay lại</a><div class="card"><h2 id="t"></h2><p id="p"></p><small id="tip"></small></div>
+<div class="card"><textarea id="c" spellcheck="false" placeholder="Viết code Python ở đây (không ghi tên thật vào code)"></textarea>
+<button onclick="run()">▶ Chạy kiểm tra</button><button class="g" onclick="ask()">🤖 Hỏi AI</button><button onclick="sub()">Nộp bài</button><pre id="r"></pre></div>
+<div class="card" id="ai" hidden><b id="al"></b><p class="note">Do AI tạo, có thể sai. Bạn cần tự kiểm tra và tự hiểu bài.</p><pre id="at"></pre></div></main>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script><script src="js/app.js"></script>
+<script>const u=need(),e=EX.find(x=>x.id==new URLSearchParams(location.search).get('ex'))||EX[0],t0=Date.now();let last=null,py;
+t.textContent=e.t;p.textContent=e.q;tip.textContent='Ôn nhanh: '+e.tip;api({a:'log',id:u.id,type:'view',item:e.id});
+async function run(){r.textContent='Đang chạy...';py=py||await loadPyodide();const res=[];
+for(const x of e.tests){py.globals.set('_in',x.i);py.globals.set('_code',c.value);
+const o=await py.runPythonAsync(`import sys,io
+_l=iter(_in.split("\\n"))
+def _input(p=""): return next(_l)
+_o=io.StringIO();_s=sys.stdout;sys.stdout=_o
+try: exec(_code,{"input":_input,"__name__":"__main__"})
+except Exception as ex: print("ERR:",type(ex).__name__,ex)
+sys.stdout=_s
+_o.getvalue().strip()`);res.push({ok:o===x.o,i:x.i,exp:x.o,got:o})}
+last={passed:res.filter(x=>x.ok).length,total:res.length,res};
+r.innerHTML=res.map((x,k)=>`<span class="${x.ok?'ok':'bad'}">Test ${k+1}: ${x.ok?'đúng':'sai'}</span>`).join('<br>')+`<br><b>${last.passed}/${last.total}</b>`;
+api({a:'log',id:u.id,type:'run',item:e.id,value:last.passed+'/'+last.total})}
+async function ask(){ai.hidden=false;at.textContent='AI đang trả lời...';al.textContent='Phản hồi kiểu: '+GL[u.grp];
+const s=last?last.res.map((x,k)=>`Test ${k+1} (vào: ${x.i.replace(/\n/g,' / ')}) mong đợi: ${x.exp}; nhận: ${x.got}`).join('\n'):'Chưa chạy test';
+const d=await api({a:'ai',id:u.id,ex:e.id,q:e.q,code:c.value,result:s});at.textContent=d.error||d.text}
+async function sub(){if(!last)return alert('Hãy chạy kiểm tra trước khi nộp.');const sc=+(last.passed/last.total*10).toFixed(1);
+await api({a:'log',id:u.id,type:'submit',item:e.id,value:sc,extra:Math.round((Date.now()-t0)/1000)});r.innerHTML+=`<p><b>Đã nộp: ${sc}/10</b></p>`}</script></html>

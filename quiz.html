@@ -1,0 +1,6 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm tra</title><link rel="stylesheet" href="css/style.css">
+<header id="h"></header><main><a href="index.html">← Quay lại</a><div class="card"><h2 id="t"></h2><div id="f"></div><button onclick="done()">Nộp bài</button><p id="m"></p></div></main><script src="js/app.js"></script>
+<script>const u=need(),k=new URLSearchParams(location.search).get('t')||'pre',Q=QZ[k];t.textContent=Q.n+' (không dùng AI, không tra cứu)';
+f.innerHTML=Q.q.map((x,i)=>`<p><b>Câu ${i+1}</b></p><pre>${x[0]}</pre>`+x[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" style="width:auto"> ${o}</label><br>`).join('')).join('');
+async function done(){let s=0;Q.q.forEach((x,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value==x[2])s++});const pc=Math.round(s/Q.q.length*100);
+await api({a:'log',id:u.id,type:'quiz',item:k,value:pc});m.textContent='Đã nộp. Điểm: '+pc+'%'}</script></html>
